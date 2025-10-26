@@ -52,47 +52,58 @@ Used references:
 * [Entry](#class-entry)
 
 private attributes:
-   CTrade            tradeManager;
-   TradeStatus       lastStatus;
+* CTrade            tradeManager;
+* TradeStatus       lastStatus;
 
-   void              Init();
+private methods:
+* void              Init();
+* void              AddExit();
+* void              AddEntry();
+* void              UpdateStatus();
+* void              CalculatePNL();
+* void              SetLimit(double _volume, double _entry);
+* void              SetMarket(double _volume);
 
-   void              AddExit();
-   void              AddEntry();
-   void              UpdateStatus();
-   void              CalculatePNL();
+public attributes :
+* string            symbol;
+* TradeDirection    direction;
+* TradeStatus       status;
+* ulong             ticketID;
+* double            totalVolume;
+* double            averageEntry;
+* double            takeProfit;
+* double            stopLoss;
+* double            realizedPNL;
+* double            unrealizedPNL;
+* double            totalPNL;
+* Exit              exits[];
+* Entry             entries[];
 
-   void              SetLimit(double _volume, double _entry);
-   void              SetMarket(double _volume);
+public OneShot methods - returns direction/status booleans
+* bool              IsLong() 
+* bool              IsShort() 
+* bool              IsFilled() 
+* bool              IsCancelled()
+* bool              IsOpened() 
+* bool              IsClosed() 
+* bool              IsFilledOS() 
+* bool              IsCancelledOS() 
+* bool              IsOpenedOS()
+* bool              IsClosedOS() 
 
-public:
-   string            symbol;
-   TradeDirection    direction;
-   TradeStatus       status;
+public methods:
+* void              SetStopOrder(string _symbol, TradeDirection _direction, double _volume, double _entry, double _takeProfit=0.0, double _stopLoss = 0.0) - places a stop order using the MQL CTrade class
+* void              SetTakeProfitAbs(double absTakeProfit) - Sets take profit to an absolute value
+* void              SetTakeProfitRel(double relTakeProfit) - Sets take profit using a relative value
+* void              SetStopLossAbs(double absStopLoss) - Sets stoploss using an absolute value
+* void              SetStopLossRel(double relStopLoss) - Sets stoploss using a relative value
+* void              Close() - Closes current trade using a market order
+   void              ClosePartial(double _volume);
 
-   ulong             ticketID;
-   double            totalVolume;
-   double            averageEntry;
-   double            takeProfit;
-   double            stopLoss;
-   double            realizedPNL;
-   double            unrealizedPNL;
-   double            totalPNL;
-   Exit              exits[];
-   Entry             entries[];
-
-
-   bool              IsLong() { return direction == DirectionLong;}
-   bool              IsShort() { return direction == DirectionShort;}
-
-   bool              IsFilled() {return status == Status_Filled;}
-   bool              IsCancelled() {return status == Status_Cancelled;}
-   bool              IsOpened() {return status == Status_Open;}
-   bool              IsClosed() {return status == Status_Closed;}
-
-   bool              IsFilledOS() {return status == Status_Filled && lastStatus != status;}
-   bool              IsCancelledOS() {return status == Status_Cancelled && lastStatus != status;}
-   bool              IsOpenedOS() {return status == Status_Open && lastStatus != status;}
-   bool              IsClosedOS() {return status ==
-
-
+                     Trade() {Init();}
+                     Trade(CTrade& _tradeManager)
+     {
+      Init();
+      status = Status_None;
+      tradeManager = _tradeManager;
+     };
