@@ -7,7 +7,7 @@ Used references:
 - [Exit]()
 - [Entry]()
 
-## Enum TradeStatus
+### Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
 * Status_None - Default value when a trade is initialized
 * Status_Open - Trade is placed and not filled
@@ -16,7 +16,7 @@ Describes the status of a current trade object. The default value is Status_None
 * Status_Cancelled - Trade is cancelled
 
 
-## Enum TradeDirection
+### Enum TradeDirection
 Describes the direction of a trade. Default value is DirectionLong
 * DirectionLong - Trade in Long direction
 * DirectionShort- Trade in Short direction
