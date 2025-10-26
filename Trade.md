@@ -28,24 +28,20 @@ public attributes
 public methods
 * Exit() - default constructor left default
 * Exit(ulong _ticket) - Connect exit to an ordernumber using ticket number.
-   //+------------------------------------------------------------------+
-   //|                                                                  |
-   //+------------------------------------------------------------------+
-                     Exit(ulong _ticket)
-     {
-      ticket = _ticket;
-      HistoryDealSelect(ticket);
-      price = HistoryDealGetDouble(ticket, DEAL_PRICE);
-      volume = HistoryDealGetDouble(ticket, DEAL_VOLUME);
-      positionID = HistoryDealGetInteger(ticket, DEAL_POSITION_ID);
-      // direction
-      profit = HistoryDealGetDouble(ticket, DEAL_PROFIT);
-      time = (datetime) HistoryDealGetInteger(ticket, DEAL_TIME);
-     }
+sets ticket, gets latest deal information, sets price, volume, positionID, profit and time
 
 ## Class Entry
 Describes the order to enter a trade (depending on direction). This class is used in the [Trade](#class-trade) object.
 
+public attributes:
+* double            volume
+* double            price
+* long              positionID
+* datetime          time
+
+public methods:
+* Entry() - Default constructor - does nothing
+* Entry(double _volume, double _price, datetime _time) - sets internal values to parameters.
 
 ## Class Trade
 Used references:
