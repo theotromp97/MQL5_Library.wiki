@@ -2,8 +2,8 @@ Class Trade
 
 Used references:
 - CTrade - Trade object reference of MQL trade class
-- [TradeStatus](##enum-tradestatus)
-- [TradeDirection](##enum-tradedirection)
+- [TradeStatus](#enum-tradestatus)
+- [TradeDirection](#enum-tradedirection)
 - [Exit]()
 - [Entry]()
 
