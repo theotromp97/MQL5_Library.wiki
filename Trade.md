@@ -9,11 +9,11 @@ Used references:
 
 ## Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
-   Status_None - Default value when a trade is initialized
-   Status_Open - Trade is placed and not filled
-   Status_Filled - Trade is filled
-   Status_Closed - Trade is closed
-   Status_Cancelled - Trade is cancelled
+Status_None - Default value when a trade is initialized
+Status_Open - Trade is placed and not filled
+Status_Filled - Trade is filled
+Status_Closed - Trade is closed
+Status_Cancelled - Trade is cancelled
 
 
 private attributes:
