@@ -1,0 +1,1 @@
+This wiki describes the trade objects in the MQL library
