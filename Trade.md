@@ -1,4 +1,4 @@
-### Enum TradeStatus
+## Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
 * Status_None - Default value when a trade is initialized
 * Status_Open - Trade is placed and not filled
@@ -6,13 +6,15 @@ Describes the status of a current trade object. The default value is Status_None
 * Status_Closed - Trade is closed
 * Status_Cancelled - Trade is cancelled
 
+***
 
-### Enum TradeDirection
+
+## Enum TradeDirection
 Describes the direction of a trade. Default value is DirectionLong
 * DirectionLong - Trade in Long direction
 * DirectionShort- Trade in Short direction
 
-### Class Exit
+## Class Exit
 References:
 * [Trade](#class-trade)
 Describes the order to exit a trade (depending on direction). This class is used in the [Trade](#class-trade) object.
@@ -43,11 +45,11 @@ public methods
       time = (datetime) HistoryDealGetInteger(ticket, DEAL_TIME);
      }
 
-### Class Entry
+## Class Entry
 Describes the order to enter a trade (depending on direction). This class is used in the [Trade](#class-trade) object.
 
 
-### Class Trade
+## Class Trade
 Used references:
 * CTrade - Trade object reference of MQL trade class
 * [TradeStatus](#enum-tradestatus)
@@ -98,3 +100,5 @@ public:
    bool              IsCancelledOS() {return status == Status_Cancelled && lastStatus != status;}
    bool              IsOpenedOS() {return status == Status_Open && lastStatus != status;}
    bool              IsClosedOS() {return status ==
+
+
