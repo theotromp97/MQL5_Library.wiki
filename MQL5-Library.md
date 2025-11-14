@@ -4,7 +4,7 @@ The goal is to reduce repeated code and make it easier to set up consistent, mai
 
 ***
 
-# [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade)
+# [Trade-Framework](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework)
 
 The Trade Framework provides a set of classes and tools for managing trades in MT5 strategies. It handles order placement (market, limit, stop), tracks trade status, records entries and exits, and calculates realized and unrealized PnL. The framework is designed to simplify trade management and make strategy development more organized and reliable.
 
