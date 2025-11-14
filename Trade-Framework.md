@@ -107,10 +107,13 @@ Used references:
 * [Entry](#class-entry)
 
 private attributes:
-* CTrade            tradeManager;
-* TradeStatus       lastStatus;
+| Name | Type | Description |
+|-----|----|-----|
+| tradeManager | CTrade | MT5 trade interface used to place and modify orders.
+| lastStatus | TradeStatus | Stores the previous trade status for one-shot status detection.
 
 private methods:
+
 * void              Init();
 * void              AddExit();
 * void              AddEntry();
@@ -120,19 +123,26 @@ private methods:
 * void              SetMarket(double _volume);
 
 public attributes :
-* string            symbol;
-* TradeDirection    direction;
-* TradeStatus       status;
-* ulong             ticketID;
-* double            totalVolume;
-* double            averageEntry;
-* double            takeProfit;
-* double            stopLoss;
-* double            realizedPNL;
-* double            unrealizedPNL;
-* double            totalPNL;
-* Exit              exits[];
-* Entry             entries[];
+
+|Name | Type | Description|
+|----|----|----|
+| symbol | string | The trade symbol (e.g., EURUSD).										|
+| direction | TradeDirection | Direction of the trade (DirectionLong or DirectionShort).    |
+| status | TradeStatus | Current status of the trade.                                       |
+| ticketID | ulong | MT5 ticket ID for this trade.                                          |
+| totalVolume | double | Total volume of all entries.                                       |
+| averageEntry | double | Weighted average entry price.                                     |
+| takeProfit | double | Current take profit price.                                          |
+| stopLoss | double | Current stop loss price.                                              |
+| realizedPNL | double | Profit/loss from closed exits.                                     |
+| unrealizedPNL | double | Profit/loss from the open position.                              |
+| totalPNL | double | Sum of realized and unrealized PnL.                                   |
+| entries[] | Entry array | Array of all entry deals.                                       |
+| exits[] | Exit array | Array of all exit deals.                                           |
+
+**Constructors**
+* Trade() – Default constructor; initializes all fields with placeholder values.
+* Trade(CTrade &_tradeManager) – Initializes the trade with an existing MT5 CTrade object.
 
 public OneShot methods - returns direction/status booleans
 * bool              IsLong() 
