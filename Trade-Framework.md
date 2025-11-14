@@ -7,6 +7,7 @@ This chapter contains all classes, structures, and enums used for trade manageme
 * [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
 
 
+***
 # Enum TradeDirection
 Describes the direction of a trade. Default value is DirectionLong
 | Value  | Description |
@@ -14,6 +15,7 @@ Describes the direction of a trade. Default value is DirectionLong
 | DirectionLong    |  Trade in Long direction  |
 | DirectionShort   | Trade in Shortdirection  |
 
+***
 # Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
 | Value  | Description |
@@ -24,7 +26,7 @@ Describes the status of a current trade object. The default value is Status_None
 | Status_Closed    | Trade is closed  |
 | Status_Cancelled | Trade is cancelled  |
 
-
+***
 # Class Entry
 The Entry object represents a single filled “in” deal of a trade. It stores the exact volume, price, and time at which the position was opened.
 The [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
@@ -35,8 +37,6 @@ The [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#cla
 | volume | double | Volume of the executed deal. |
 | price | double | Entry price of the executed deal. |
 | time | datetime | Timestamp of the filled deal. |
-
-
 
 **Constructor**
 * Entry() Default Constructor
@@ -58,7 +58,7 @@ Creates an Entry object for a single deal and fills in the local attributes
 * It grabs the first deal (DEAL_ENTRY_IN) - first deal is always the newest deal.
 * It constructs a new Entry.
 
-
+***
 # Class Exit
 
 The Exit object represents a single partial or full closing deal.
@@ -96,7 +96,7 @@ sets ticket, gets latest deal information, sets price, volume, profit and time.
 * Check if it is a closing deal (DEAL_ENTRY_OUT).
 * Create an Exit object.
 
-
+***
 ## Class Trade
 Used references:
 * CTrade - Trade object reference of MQL trade class
@@ -161,3 +161,5 @@ public methods:
       status = Status_None;
       tradeManager = _tradeManager;
      };
+
+***
