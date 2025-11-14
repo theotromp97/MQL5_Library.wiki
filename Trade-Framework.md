@@ -7,7 +7,7 @@ This chapter contains all classes, structures, and enums used for trade manageme
 * [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade#trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
 
 Each component is described in detail to help you understand how they work together in MT5 strategy development.
-`fdf`
+
 ## Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
 * Status_None - Default value when a trade is initialized
@@ -15,6 +15,9 @@ Describes the status of a current trade object. The default value is Status_None
 * Status_Filled - Trade is filled
 * Status_Closed - Trade is closed
 * Status_Cancelled - Trade is cancelled
+
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
 
 
 ## Enum TradeDirection
