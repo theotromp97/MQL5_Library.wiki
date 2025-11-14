@@ -45,17 +45,37 @@ public methods
 sets ticket, gets latest deal information, sets price, volume, positionID, profit and time
 
 ## Class Entry
-Describes the order to enter a trade (depending on direction). This class is used in the [Trade](#class-trade) object.
+The Entry object represents a single filled “in” deal of a trade. It stores the exact volume, price, and time at which the position was opened.
+Your [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
 
 public attributes:
-* double            volume
-* double            price
-* long              positionID
-* datetime          time
+| Name | type | description|
+|----|---|---|
+| volume | double | Volume of the executed deal. |
+| price | double | Entry price of the executed deal. |
+| time | datetime | Timestamp of the filled deal. |
 
-public methods:
-* Entry() - Default constructor - does nothing
-* Entry(double _volume, double _price, datetime _time) - sets internal values to parameters.
+
+
+### Constructor
+Entry() Default Constructor
+The default constructor initializes an empty Entry object with placeholder values.
+It is only used when an Entry needs to be declared before being assigned meaningful data (for example: Entry e = Entry();)
+Entry(double volume, double price, datetime time)
+Creates an Entry object for a single filled deal.
+| Parameter | description | 
+|-----------|-------------|
+| volume | The executed lot size. |
+| price | The fill price. |
+| time | The time at which the deal was filled. |
+
+### How Entries Are Added
+Your Trade class calls AddEntry() internally:
+It selects the deal history for the position.
+It grabs the first deal (DEAL_ENTRY_IN).
+It constructs a new Entry.
+It stores it in entries[].
+This happens exactly once per filled order.
 
 ## Class Trade
 Used references:
