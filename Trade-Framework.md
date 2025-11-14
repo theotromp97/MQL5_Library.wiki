@@ -123,16 +123,7 @@ private methods:
 | SetLimit() | _volume, _entry | Places a limit order for the trade.                        |
 | SetMarket() | _volume | Places a market order for the trade.                              |
 
-* void              Init();
-* void              AddExit();
-* void              AddEntry();
-* void              UpdateStatus();
-* void              CalculatePNL();
-* void              SetLimit(double _volume, double _entry);
-* void              SetMarket(double _volume);
-
-public attributes :
-
+public attributes:
 |Name | Type | Description|
 |----|----|----|
 | symbol | string | The trade symbol (e.g., EURUSD).										|
@@ -151,7 +142,7 @@ public attributes :
 
 **Constructors**
 * Trade() – Default constructor; initializes all fields with placeholder values.
-* Trade(CTrade &_tradeManager) – Initializes the trade with an existing MT5 CTrade object.
+* Trade(CTrade &_tradeManager) – Creates a new Trade object with default values. To place the trade use the [Enter]() function.
 
 public OneShot methods - returns direction/status booleans
 * bool              IsLong() 
@@ -166,20 +157,17 @@ public OneShot methods - returns direction/status booleans
 * bool              IsClosedOS() 
 
 public methods:
-* void              SetStopOrder(string _symbol, TradeDirection _direction, double _volume, double _entry, double _takeProfit=0.0, double _stopLoss = 0.0) - places a stop order using the MQL CTrade class
-* void              SetTakeProfitAbs(double absTakeProfit) - Sets take profit to an absolute value
-* void              SetTakeProfitRel(double relTakeProfit) - Sets take profit using a relative value
-* void              SetStopLossAbs(double absStopLoss) - Sets stoploss using an absolute value
-* void              SetStopLossRel(double relStopLoss) - Sets stoploss using a relative value
-* void              Close() - Closes current trade using a market order
-   void              ClosePartial(double _volume);
+| Method | Parameters | Description |
+|----|----|----|
+| Enter() | _symbol, _direction, _volume, _entry, _takeProfit, _stopLoss | Opens a trade, determining whether a market or limit order should be placed based on current price vs entry.|
+| SetStopOrder() | _symbol, _direction, _volume, _entry, _takeProfit, _stopLoss | Places a stop order at the specified entry price. |
+| Close() | none | Closes the entire position. |
+| ClosePartial() | _volume | Closes part of the position. |
+| Cancel() | none | Cancels a pending order. |
+| SetStopLossAbs() | _absStopLoss | Sets absolute stop loss. |
+| SetStopLossRel() | _relStopLoss | Sets stop loss relative to average entry. |
+| SetTakeProfitAbs() | _absTakeProfit | Sets absolute take profit. |
+| SetTakeProfitRel() | _relTakeProfit | Sets take profit relative to average entry. |
 
-                     Trade() {Init();}
-                     Trade(CTrade& _tradeManager)
-     {
-      Init();
-      status = Status_None;
-      tradeManager = _tradeManager;
-     };
 
 ***
