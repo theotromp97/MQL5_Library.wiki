@@ -1,21 +1,15 @@
 This chapter contains all classes, structures, and enums used for trade management. It includes the main Trade class and the helper types it relies on:
 
-* [TradeDirection](https://github.com/theotromp97/MQL5_Library/wiki/Trade#tradestatus) — Enum that describes the direction of the trade (Long/Short).
-* [TradeStatus](https://github.com/theotromp97/MQL5_Library/wiki/Trade#tradestatus) — tracks the trade’s status (open, filled, closed, etc.).
-* [Entry](https://github.com/theotromp97/MQL5_Library/wiki/Trade#entry) — stores information about each executed entry deal.
-* [Exit](https://github.com/theotromp97/MQL5_Library/wiki/Trade#exit) — stores information about each exit or partial close.
-* [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade#trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
+* [TradeDirection](https://github.com/theotromp97/MQL5_Library/wiki/Trade Framework#tradestatus) — Enum that describes the direction of the trade (Long/Short).
+* [TradeStatus](https://github.com/theotromp97/MQL5_Library/wiki/Trade Framework#tradestatus) — tracks the trade’s status (open, filled, closed, etc.).
+* [Entry](https://github.com/theotromp97/MQL5_Library/wiki/Trade Framework#entry) — stores information about each executed entry deal.
+* [Exit](https://github.com/theotromp97/MQL5_Library/wiki/Trade Framework#exit) — stores information about each exit or partial close.
+* [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade Framework#trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
 
 Each component is described in detail to help you understand how they work together in MT5 strategy development.
 
 ## Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
-* Status_None - Default value when a trade is initialized
-* Status_Open - Trade is placed and not filled
-* Status_Filled - Trade is filled
-* Status_Closed - Trade is closed
-* Status_Cancelled - Trade is cancelled
-
 | Value  | Description |
 | ------------- | ------------- |
 | Status_None   | Default value when a trade is initialized  |
@@ -27,9 +21,6 @@ Describes the status of a current trade object. The default value is Status_None
 
 ## Enum TradeDirection
 Describes the direction of a trade. Default value is DirectionLong
-* DirectionLong - Trade in Long direction
-* DirectionShort- Trade in Short direction
-
 | Value  | Description |
 | ------------- | ------------- |
 | DirectionLong    |  Trade in Long direction  |
