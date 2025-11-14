@@ -1,10 +1,10 @@
 This chapter contains all classes, structures, and enums used for trade management. It includes the main Trade class and the helper types it relies on:
 
-* [TradeDirection](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#tradestatus) — Enum that describes the direction of the trade (Long/Short).
-* [TradeStatus](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#tradestatus) — tracks the trade’s status (open, filled, closed, etc.).
-* [Entry](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#entry) — stores information about each executed entry deal.
-* [Exit](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#exit) — stores information about each exit or partial close.
-* [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
+* [TradeDirection](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#enum-tradedirection) — Enum that describes the direction of the trade (Long/Short).
+* [TradeStatus](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#enum-tradestatus) — tracks the trade’s status (open, filled, closed, etc.).
+* [Entry](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-entry) — stores information about each executed entry deal.
+* [Exit](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-exit) — stores information about each exit or partial close.
+* [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
 
 Each component is described in detail to help you understand how they work together in MT5 strategy development.
 
