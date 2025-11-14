@@ -30,7 +30,7 @@ Describes the direction of a trade. Default value is DirectionLong
 The Entry object represents a single filled “in” deal of a trade. It stores the exact volume, price, and time at which the position was opened.
 Your [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
 
-## public attributes:
+**public attributes:**
 | Name | type | description|
 |----|---|---|
 | volume | double | Volume of the executed deal. |
@@ -39,22 +39,20 @@ Your [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#cl
 
 
 
-## Constructor
-### Default Constructor
-Entry() Default Constructor
+**Constructor**
+* Entry() Default Constructor
 Provides an uninitialized Entry instance.
 This constructor does not load deal data and is intended only for creating placeholder or temporary objects, such as when declaring an array element before assigning real values.
 
-### Constructors
-Entry(double volume, double price, datetime time)
-Creates an Entry object for a single deal.
+* Entry(double volume, double price, datetime time)
+Creates an Entry object for a single deal and fills in the local attributes
 | Parameter | description | 
 |-----------|-------------|
 | volume | The executed lot size. |
 | price | The fill price. |
 | time | The time at which the deal was filled. |
 
-### How Entries Are Added
+**How Entries Are Added**
 Your Trade class calls [AddEntry()](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) internally:
 It selects the deal history for the position by calling `HistorySelectByPosition(ticketID);`
 It grabs the first deal (DEAL_ENTRY_IN) - first deal is always the newest deal.
@@ -64,13 +62,11 @@ It constructs a new Entry.
 The Exit object represents a single partial or full closing deal.
 Every time a position is (partially) closed, your system records an Exit, including its realized profit.
 
-Purpose
-
 * Track each time volume is closed.
 * Serve as the basis for realized PnL calculations.
 * Allow strategies to inspect how a position was unwound.
 
-## Internal attributes
+**Internal attributes**
 
 | Name | Type | Description | 
 | -- | -- | -- | 
@@ -80,15 +76,17 @@ Purpose
 | price | double | The price at which the exit was made. |
 | time | datetime | Timestamp of the exit deal. |
 
-## Constructor 
-### Default Constructor
+**Constructor**
 * Exit() - The default constructor creates an empty Exit object with placeholder values.
 It is only used when an Exit needs to be declared before assigning real deal data.
-### Constructors 
+
 * Exit(ulong _ticket) - Creates an Exit object populated from a deal ticket.
 sets ticket, gets latest deal information, sets price, volume, profit and time
-### How Exits Are Added
+| Name | Type | Description | 
+| -- | -- | -- | 
+| ticket | ulong | Deal ticket of the exit. Ticket is used to retrieve the rest of the data|
 
+**How Exits Are Added**
 The Trade class adds exits via AddExit() when a trade is closed or partially closed:
 Get latest deal using `HistorySelectByPosition(ticketID)` and `ticket = HistoryDealGetTicket(HistoryDealsTotal()-1)`
 Retrieve the most recent deal.
