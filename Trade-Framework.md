@@ -53,12 +53,14 @@ Creates an Entry object for a single deal and fills in the local attributes
 | time | The time at which the deal was filled. |
 
 **How Entries Are Added**
-Your Trade class calls [AddEntry()](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) internally:
-It selects the deal history for the position by calling `HistorySelectByPosition(ticketID);`
-It grabs the first deal (DEAL_ENTRY_IN) - first deal is always the newest deal.
-It constructs a new Entry.
+* The Trade class calls [AddEntry()](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) internally:
+* It selects the deal history for the position by calling `HistorySelectByPosition(ticketID);`
+* It grabs the first deal (DEAL_ENTRY_IN) - first deal is always the newest deal.
+* It constructs a new Entry.
+
 
 # Class Exit
+
 The Exit object represents a single partial or full closing deal.
 Every time a position is (partially) closed, your system records an Exit, including its realized profit.
 
@@ -81,18 +83,18 @@ Every time a position is (partially) closed, your system records an Exit, includ
 It is only used when an Exit needs to be declared before assigning real deal data.
 
 * Exit(ulong _ticket) - Creates an Exit object populated from a deal ticket.
-sets ticket, gets latest deal information, sets price, volume, profit and time
+sets ticket, gets latest deal information, sets price, volume, profit and time.
+
 | Name | Type | Description | 
-| -- | -- | -- | 
-| ticket | ulong | Deal ticket of the exit. Ticket is used to retrieve the rest of the data|
+|-----|-----|-----| 
+| ticket | ulong | Deal ticket of the exit. Ticket is used to retrieve the rest of the data |
 
 **How Exits Are Added**
-
-The Trade class adds exits via AddExit() when a trade is closed or partially closed:
-Get latest deal using `HistorySelectByPosition(ticketID)` and `ticket = HistoryDealGetTicket(HistoryDealsTotal()-1)`
-Retrieve the most recent deal.
-Check if it is a closing deal (DEAL_ENTRY_OUT).
-Create an Exit object.
+* The Trade class adds exits via AddExit() when a trade is closed or partially closed:
+* Get latest deal using `HistorySelectByPosition(ticketID)` and `ticket = HistoryDealGetTicket(HistoryDealsTotal()-1)`
+* Retrieve the most recent deal.
+* Check if it is a closing deal (DEAL_ENTRY_OUT).
+* Create an Exit object.
 
 
 ## Class Trade
