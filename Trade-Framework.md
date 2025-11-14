@@ -30,8 +30,8 @@ The Entry object represents a single filled “in” deal of a trade. It stores 
 The [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
 
 **public attributes:**
-| Name | type | description|
-|----|---|---|
+| Name | type | description |
+|------|-----|-----------|
 | volume | double | Volume of the executed deal. |
 | price | double | Entry price of the executed deal. |
 | time | datetime | Timestamp of the filled deal. |
