@@ -97,7 +97,8 @@ sets ticket, gets latest deal information, sets price, volume, profit and time.
 * Create an Exit object.
 
 ***
-## Class Trade
+# Class Trade
+The Trade class is the central component of the Trade Framework. It provides a structured way to manage trades in MT5 strategies, handling everything from order placement to status tracking, entries/exits, and profit/loss calculation. This class simplifies trade management and allows developers to focus on strategy logic rather than repetitive trade bookkeeping.
 Used references:
 * CTrade - Trade object reference of MQL trade class
 * [TradeStatus](#enum-tradestatus)
