@@ -113,6 +113,15 @@ private attributes:
 | lastStatus | TradeStatus | Stores the previous trade status for one-shot status detection.
 
 private methods:
+| Method | Parameters | Description |
+|----|----|----|
+| Init() | none | Initializes all properties to default values: resets status, symbol, direction, volume, average entry, take profit, stop loss, and PnL. Called automatically in constructors. |
+| AddEntry() | none | Adds a new Entry object when the trade is filled.						|
+| AddExit() | none | Adds a new Exit object when the trade is partially or fully closed.    |
+| UpdateStatus() | none | Updates the status property based on MT5 positions.               |
+| CalculatePNL() | none | Updates realizedPNL, unrealizedPNL, and totalPNL.                 |
+| SetLimit() | _volume, _entry | Places a limit order for the trade.                        |
+| SetMarket() | _volume | Places a market order for the trade.                              |
 
 * void              Init();
 * void              AddExit();
