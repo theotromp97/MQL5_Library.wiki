@@ -1,3 +1,13 @@
+This chapter contains all classes, structures, and enums used for trade management. It includes the main Trade class and the helper types it relies on:
+
+* TradeDirection — identifies long or short trades.
+* TradeStatus — tracks the trade’s lifecycle (open, filled, closed, etc.).
+* Entry — stores information about each executed entry deal.
+* Exit — stores information about each exit or partial close.
+* Trade — the main class that manages order placement, updates, PnL calculation, and state tracking.
+
+Each component is described in detail to help you understand how they work together in MT5 strategy development.
+
 ## Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
 * Status_None - Default value when a trade is initialized
