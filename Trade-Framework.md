@@ -16,6 +16,8 @@ Describes the status of a current trade object. The default value is Status_None
 * Status_Closed - Trade is closed
 * Status_Cancelled - Trade is cancelled
 
+| First Header  | Second Header |
+| ------------- | ------------- |
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
 
