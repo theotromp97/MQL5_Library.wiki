@@ -8,6 +8,13 @@ This chapter contains all classes, structures, and enums used for trade manageme
 
 Each component is described in detail to help you understand how they work together in MT5 strategy development.
 
+# Enum TradeDirection
+Describes the direction of a trade. Default value is DirectionLong
+| Value  | Description |
+| ------------- | ------------- |
+| DirectionLong    |  Trade in Long direction  |
+| DirectionShort   | Trade in Shortdirection  |
+
 # Enum TradeStatus
 Describes the status of a current trade object. The default value is Status_None.
 | Value  | Description |
@@ -19,16 +26,9 @@ Describes the status of a current trade object. The default value is Status_None
 | Status_Cancelled | Trade is cancelled  |
 
 
-# Enum TradeDirection
-Describes the direction of a trade. Default value is DirectionLong
-| Value  | Description |
-| ------------- | ------------- |
-| DirectionLong    |  Trade in Long direction  |
-| DirectionShort   | Trade in Shortdirection  |
-
 # Class Entry
 The Entry object represents a single filled “in” deal of a trade. It stores the exact volume, price, and time at which the position was opened.
-Your [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
+The [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
 
 **public attributes:**
 | Name | type | description|
