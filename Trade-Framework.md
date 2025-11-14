@@ -6,7 +6,6 @@ This chapter contains all classes, structures, and enums used for trade manageme
 * [Exit](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-exit) — stores information about each exit or partial close.
 * [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) — the main class that manages order placement, updates, PnL calculation, and state tracking.
 
-Each component is described in detail to help you understand how they work together in MT5 strategy development.
 
 # Enum TradeDirection
 Describes the direction of a trade. Default value is DirectionLong
