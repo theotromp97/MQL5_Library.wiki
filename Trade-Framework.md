@@ -30,6 +30,11 @@ Describes the direction of a trade. Default value is DirectionLong
 * DirectionLong - Trade in Long direction
 * DirectionShort- Trade in Short direction
 
+| Value  | Description |
+| ------------- | ------------- |
+| DirectionLong    |  Trade in Long direction  |
+| DirectionShort   | Trade in Shortdirection  |
+
 ## Class Exit
 References:
 * [Trade](#class-trade)
