@@ -1,4 +1,4 @@
-# MT5 Strategy Utility Library
+# MQL5 Library
 
 This library contains a set of reusable functions and classes to support building trading strategies in MetaTrader 5 (MT5). It provides common functionality such as order handling trades, visualisation, and general helper tools that are often needed across different strategies.
 
