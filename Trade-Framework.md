@@ -26,29 +26,11 @@ Describes the direction of a trade. Default value is DirectionLong
 | DirectionLong    |  Trade in Long direction  |
 | DirectionShort   | Trade in Shortdirection  |
 
-## Class Exit
-References:
-* [Trade](#class-trade)
-Describes the order to exit a trade (depending on direction). This class is used in the [Trade](#class-trade) object.
-
-public attributes
-* ulong             ticket;
-* double            volume;
-* double            price;
-* double            profit;
-* long              positionID;
-* datetime          time;
-
-public methods
-* Exit() - default constructor left default
-* Exit(ulong _ticket) - Connect exit to an ordernumber using ticket number.
-sets ticket, gets latest deal information, sets price, volume, positionID, profit and time
-
 ## Class Entry
 The Entry object represents a single filled “in” deal of a trade. It stores the exact volume, price, and time at which the position was opened.
 Your [Trade](https://github.com/theotromp97/MQL5_Library/wiki/Trade-Framework#class-trade) class automatically creates Entry objects when a trade transitions into a filled state.
 
-public attributes:
+### public attributes:
 | Name | type | description|
 |----|---|---|
 | volume | double | Volume of the executed deal. |
@@ -76,6 +58,24 @@ It grabs the first deal (DEAL_ENTRY_IN).
 It constructs a new Entry.
 It stores it in entries[].
 This happens exactly once per filled order.
+
+## Class Exit
+References:
+* [Trade](#class-trade)
+Describes the order to exit a trade (depending on direction). This class is used in the [Trade](#class-trade) object.
+
+public attributes
+* ulong             ticket;
+* double            volume;
+* double            price;
+* double            profit;
+* long              positionID;
+* datetime          time;
+
+public methods
+* Exit() - default constructor left default
+* Exit(ulong _ticket) - Connect exit to an ordernumber using ticket number.
+sets ticket, gets latest deal information, sets price, volume, positionID, profit and time
 
 ## Class Trade
 Used references:
