@@ -45,6 +45,7 @@ This constructor does not load deal data and is intended only for creating place
 
 * Entry(double volume, double price, datetime time)
 Creates an Entry object for a single deal and fills in the local attributes
+
 | Parameter | description | 
 |-----------|-------------|
 | volume | The executed lot size. |
@@ -86,6 +87,7 @@ sets ticket, gets latest deal information, sets price, volume, profit and time
 | ticket | ulong | Deal ticket of the exit. Ticket is used to retrieve the rest of the data|
 
 **How Exits Are Added**
+
 The Trade class adds exits via AddExit() when a trade is closed or partially closed:
 Get latest deal using `HistorySelectByPosition(ticketID)` and `ticket = HistoryDealGetTicket(HistoryDealsTotal()-1)`
 Retrieve the most recent deal.
